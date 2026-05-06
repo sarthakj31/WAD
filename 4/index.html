@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Types Demo</title>
+
+    <!-- Internal CSS -->
+    <style>
+        h2 {
+            color: blue;
+            text-align: center;
+        }
+
+        .internal-box {
+            background-color: lightgray;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 8px;
+        }
+    </style>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1 style="color: red; text-align: center;">
+        Inline CSS Example
+    </h1>
+
+    <p style="font-size: 18px; color: green;">
+        This paragraph uses inline CSS.
+    </p>
+
+    <div class="internal-box">
+        <h2>Internal CSS Example</h2>
+        <p>This section is styled using internal CSS.</p>
+    </div>
+
+    <div class="external-box">
+        <h2>External CSS Example</h2>
+        <p>This section is styled using external CSS.</p>
+    </div>
+
+</body>
+</html>

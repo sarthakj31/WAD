@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Validation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+
+    <script>
+        function validateLogin() {
+
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            // Username validation
+            if (username === "") {
+                alert("Username cannot be empty");
+                return false;
+            }
+
+            // Password validation
+            if (password === "") {
+                alert("Password cannot be empty");
+                return false;
+            }
+
+            // Password length check
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters");
+                return false;
+            }
+
+            // Optional: predefined login check
+            if (username !== "admin" || password !== "123456") {
+                alert("Invalid Username or Password");
+                return false;
+            }
+
+            alert("Login Successful!");
+            return true;
+        }
+    </script>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>User Login</h2>
+
+    <form onsubmit="return validateLogin()">
+
+        <label>Username:</label>
+        <input type="text" id="username" placeholder="Enter username">
+
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
+
+        <button type="submit">Login</button>
+
+    </form>
+</div>
+
+</body>
+</html>

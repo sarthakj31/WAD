@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Validation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 320px;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            background: #2c3e50;
+            color: white;
+            border: none;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+
+            let fname = document.getElementById("fname").value;
+            let lname = document.getElementById("lname").value;
+            let password = document.getElementById("password").value;
+            let email = document.getElementById("email").value;
+            let mobile = document.getElementById("mobile").value;
+            let address = document.getElementById("address").value;
+
+            // 1. First Name validation
+            let namePattern = /^[A-Za-z]{6,}$/;
+            if (!fname.match(namePattern)) {
+                alert("First Name must contain only alphabets and at least 6 characters");
+                return false;
+            }
+
+            // 2. Password validation
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters long");
+                return false;
+            }
+
+            // 3. Email validation
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!email.match(emailPattern)) {
+                alert("Enter valid Email ID");
+                return false;
+            }
+
+            // 4. Mobile validation
+            let mobilePattern = /^[0-9]{10}$/;
+            if (!mobile.match(mobilePattern)) {
+                alert("Mobile number must be exactly 10 digits");
+                return false;
+            }
+
+            // 5. Last Name & Address validation
+            if (lname === "" || address === "") {
+                alert("Last Name and Address cannot be empty");
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        First Name:
+        <input type="text" id="fname">
+
+        Last Name:
+        <input type="text" id="lname">
+
+        Password:
+        <input type="password" id="password">
+
+        Email:
+        <input type="text" id="email">
+
+        Mobile:
+        <input type="text" id="mobile">
+
+        Address:
+        <textarea id="address"></textarea>
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AJAX Demo</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #content {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+
+    <script>
+        function loadData() {
+
+            // Create XMLHttpRequest object
+            let xhttp = new XMLHttpRequest();
+
+            // Define what happens on response
+            xhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    document.getElementById("content").innerHTML = this.responseText;
+                }
+            };
+
+            // Open request (GET method)
+            xhttp.open("GET", "data.txt", true);
+
+            // Send request
+            xhttp.send();
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <h2>AJAX Example</h2>
+
+    <button onclick="loadData()">Load Data</button>
+
+    <div id="content">
+        Click button to load data using AJAX
+    </div>
+
+</body>
+</html>

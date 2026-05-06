@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Users</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        function loadData() {
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            let table = document.getElementById("dataTable");
+
+            users.forEach((user, index) => {
+                let row = table.insertRow();
+
+                row.insertCell(0).innerHTML = index + 1;
+                row.insertCell(1).innerHTML = user.name;
+                row.insertCell(2).innerHTML = user.email;
+                row.insertCell(3).innerHTML = user.phone;
+            });
+        }
+    </script>
+</head>
+
+<body onload="loadData()">
+
+<div class="container">
+    <h2>Registered Users</h2>
+
+    <table border="1" id="dataTable">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

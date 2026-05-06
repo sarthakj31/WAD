@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 10px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            background: #2c3e50;
+            color: white;
+            border: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+
+            let name = document.getElementById("name").value;
+            let password = document.getElementById("password").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let address = document.getElementById("address").value;
+
+            let gender = document.getElementsByName("gender");
+            let languages = document.getElementsByName("lang");
+
+            let day = document.getElementById("day").value;
+            let month = document.getElementById("month").value;
+            let year = document.getElementById("year").value;
+
+            // Name validation
+            if (name === "") {
+                alert("Name cannot be empty");
+                return false;
+            }
+
+            // Password validation
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters");
+                return false;
+            }
+
+            // Email validation
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!email.match(emailPattern)) {
+                alert("Enter valid email");
+                return false;
+            }
+
+            // Phone validation
+            let phonePattern = /^[0-9]{10}$/;
+            if (!phone.match(phonePattern)) {
+                alert("Phone must be 10 digits");
+                return false;
+            }
+
+            // Gender validation
+            let genderSelected = false;
+            for (let i = 0; i < gender.length; i++) {
+                if (gender[i].checked) {
+                    genderSelected = true;
+                }
+            }
+            if (!genderSelected) {
+                alert("Select gender");
+                return false;
+            }
+
+            // DOB validation
+            if (day === "" || month === "" || year === "") {
+                alert("Select Date of Birth");
+                return false;
+            }
+
+            // Language validation
+            let langSelected = false;
+            for (let i = 0; i < languages.length; i++) {
+                if (languages[i].checked) {
+                    langSelected = true;
+                }
+            }
+            if (!langSelected) {
+                alert("Select at least one language");
+                return false;
+            }
+
+            // Address validation
+            if (address === "") {
+                alert("Address cannot be empty");
+                return false;
+            }
+
+            alert("Form Submitted Successfully!");
+            return true;
+        }
+    </script>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        Name:
+        <input type="text" id="name">
+
+        Password:
+        <input type="password" id="password">
+
+        Email:
+        <input type="text" id="email">
+
+        Phone:
+        <input type="text" id="phone">
+
+        Gender:
+        <input type="radio" name="gender"> Male
+        <input type="radio" name="gender"> Female
+
+        <br><br>
+
+        DOB:
+        <select id="day">
+            <option value="">Day</option>
+            <option>1</option><option>2</option><option>3</option>
+        </select>
+
+        <select id="month">
+            <option value="">Month</option>
+            <option>Jan</option><option>Feb</option>
+        </select>
+
+        <select id="year">
+            <option value="">Year</option>
+            <option>2000</option><option>2001</option>
+        </select>
+
+        <br><br>
+
+        Languages:
+        <input type="checkbox" name="lang"> English
+        <input type="checkbox" name="lang"> Hindi
+
+        <br><br>
+
+        Address:
+        <textarea id="address"></textarea>
+
+        <button type="submit">Submit</button>
+
+    </form>
+</div>
+
+</body>
+</html>

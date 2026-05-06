@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault(); // prevent reload
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+
+            let user = {
+                name: name,
+                email: email,
+                phone: phone
+            };
+
+            // AJAX POST (simulation)
+            let xhr = new XMLHttpRequest();
+            xhr.open("POST", "dummy", true);
+
+            xhr.onload = function () {
+                if (xhr.status === 200 || xhr.status === 0) {
+
+                    // Get existing data
+                    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+                    // Push new data
+                    users.push(user);
+
+                    // Store back
+                    localStorage.setItem("users", JSON.stringify(users));
+
+                    alert("Data Saved Successfully!");
+
+                    // Redirect to view page
+                    window.location.href = "view.html";
+                }
+            };
+
+            xhr.send(JSON.stringify(user));
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>User Registration</h2>
+
+    <form onsubmit="submitForm(event)">
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="text" id="phone" placeholder="Phone" required>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>

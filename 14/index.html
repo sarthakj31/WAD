@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Registration Form Validation</title>
@@ -21,10 +22,19 @@
             border-radius: 10px;
         }
 
-        input, select, textarea {
+        input[type="text"],
+        input[type="password"],
+        select,
+        textarea {
             width: 100%;
             padding: 8px;
             margin: 5px 0;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 5px;
         }
 
         button {
@@ -129,60 +139,65 @@
 
 <body>
 
-<div class="container">
-    <h2>Registration Form</h2>
+    <div class="container">
+        <h2>Registration Form</h2>
 
-    <form onsubmit="return validateForm()">
+        <form onsubmit="return validateForm()">
 
-        Name:
-        <input type="text" id="name">
+            Name:
+            <input type="text" id="name">
 
-        Password:
-        <input type="password" id="password">
+            Password:
+            <input type="password" id="password">
 
-        Email:
-        <input type="text" id="email">
+            Email:
+            <input type="text" id="email">
 
-        Phone:
-        <input type="text" id="phone">
+            Phone:
+            <input type="text" id="phone">
 
-        Gender:
-        <input type="radio" name="gender"> Male
-        <input type="radio" name="gender"> Female
+            Gender:
+            <input type="radio" name="gender"> Male
+            <input type="radio" name="gender"> Female
 
-        <br><br>
+            <br><br>
 
-        DOB:
-        <select id="day">
-            <option value="">Day</option>
-            <option>1</option><option>2</option><option>3</option>
-        </select>
+            DOB:
+            <select id="day">
+                <option value="">Day</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+            </select>
 
-        <select id="month">
-            <option value="">Month</option>
-            <option>Jan</option><option>Feb</option>
-        </select>
+            <select id="month">
+                <option value="">Month</option>
+                <option>Jan</option>
+                <option>Feb</option>
+            </select>
 
-        <select id="year">
-            <option value="">Year</option>
-            <option>2000</option><option>2001</option>
-        </select>
+            <select id="year">
+                <option value="">Year</option>
+                <option>2000</option>
+                <option>2001</option>
+            </select>
 
-        <br><br>
+            <br><br>
 
-        Languages:
-        <input type="checkbox" name="lang"> English
-        <input type="checkbox" name="lang"> Hindi
+            Languages:
+            <input type="checkbox" name="lang"> English
+            <input type="checkbox" name="lang"> Hindi
 
-        <br><br>
+            <br><br>
 
-        Address:
-        <textarea id="address"></textarea>
+            Address:
+            <textarea id="address"></textarea>
 
-        <button type="submit">Submit</button>
+            <button type="submit">Submit</button>
 
-    </form>
-</div>
+        </form>
+    </div>
 
 </body>
+
 </html>

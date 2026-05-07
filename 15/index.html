@@ -1,108 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>College Time Table</title>
+<meta charset="UTF-8">
+<title>Time Table with Teachers</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background-color: #f4f6f9;
-        }
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+    }
 
-        h2 {
-            margin-top: 20px;
-        }
+    table {
+        border-collapse: collapse;
+        margin: 20px auto;
+        width: 90%;
+    }
 
-        table {
-            margin: 20px auto;
-            border-collapse: collapse;
-            width: 80%;
-        }
+    th, td {
+        border: 2px solid black;
+        padding: 8px;
+    }
 
-        th, td {
-            border: 2px solid #333;
-            padding: 10px;
-        }
+    th {
+        background: #2c3e50;
+        color: white;
+    }
 
-        th {
-            background-color: #2c3e50;
-            color: white;
-        }
+    .teacher {
+        font-size: 12px;
+        color: #555;
+    }
 
-        td {
-            background-color: #ecf0f1;
-        }
-
-        .break {
-            background-color: #f39c12;
-            font-weight: bold;
-        }
-    </style>
+    .break {
+        background: orange;
+        font-weight: bold;
+    }
+</style>
 </head>
 
 <body>
 
-    <h2>College Time Table</h2>
+<h2>College Time Table</h2>
 
-    <table>
-        <tr>
-            <th>Day/Time</th>
-            <th>9-10</th>
-            <th>10-11</th>
-            <th>11-12</th>
-            <th>12-1</th>
-            <th>1-2</th>
-            <th>2-3</th>
-        </tr>
+<table>
+<tr>
+    <th>Day/Time</th>
+    <th>9-10</th>
+    <th>10-11</th>
+    <th>11-12</th>
+    <th>12-1</th>
+    <th>1-2</th>
+    <th>2-3</th>
+</tr>
 
-        <tr>
-            <th>Monday</th>
-            <td>Math</td>
-            <td>DBMS</td>
-            <td>OS</td>
-            <td class="break" rowspan="5">Lunch</td>
-            <td>CN</td>
-            <td>SE</td>
-        </tr>
+<!-- MONDAY -->
+<tr>
+    <th rowspan="2">Monday</th>
+    <td>Math</td>
+    <td>DBMS</td>
+    <td>OS</td>
+    <td rowspan="10" class="break">Lunch</td>
+    <td>CN</td>
+    <td>SE</td>
+</tr>
+<tr class="teacher">
+    <td>Sharma</td>
+    <td>Patil</td>
+    <td>Kulkarni</td>
+    <td>Joshi</td>
+    <td>Mehta</td>
+</tr>
 
-        <tr>
-            <th>Tuesday</th>
-            <td>SE</td>
-            <td>Math</td>
-            <td>DBMS</td>
-            <td>OS</td>
-            <td>CN</td>
-        </tr>
+<!-- TUESDAY -->
+<tr>
+    <th rowspan="2">Tuesday</th>
+    <td>SE</td>
+    <td>Math</td>
+    <td>DBMS</td>
+    <td>OS</td>
+    <td>CN</td>
+</tr>
+<tr class="teacher">
+    <td>Mehta</td>
+    <td>Sharma</td>
+    <td>Patil</td>
+    <td>Kulkarni</td>
+    <td>Joshi</td>
+</tr>
 
-        <tr>
-            <th>Wednesday</th>
-            <td>CN</td>
-            <td>SE</td>
-            <td>Math</td>
-            <td>DBMS</td>
-            <td>OS</td>
-        </tr>
+<!-- WEDNESDAY -->
+<tr>
+    <th rowspan="2">Wednesday</th>
+    <td>CN</td>
+    <td>SE</td>
+    <td>Math</td>
+    <td>DBMS</td>
+    <td>OS</td>
+</tr>
+<tr class="teacher">
+    <td>Joshi</td>
+    <td>Mehta</td>
+    <td>Sharma</td>
+    <td>Patil</td>
+    <td>Kulkarni</td>
+</tr>
 
-        <tr>
-            <th>Thursday</th>
-            <td>OS</td>
-            <td>CN</td>
-            <td>SE</td>
-            <td>Math</td>
-            <td>DBMS</td>
-        </tr>
+<!-- THURSDAY -->
+<tr>
+    <th rowspan="2">Thursday</th>
+    <td>OS</td>
+    <td>CN</td>
+    <td>SE</td>
+    <td>Math</td>
+    <td>DBMS</td>
+</tr>
+<tr class="teacher">
+    <td>Kulkarni</td>
+    <td>Joshi</td>
+    <td>Mehta</td>
+    <td>Sharma</td>
+    <td>Patil</td>
+</tr>
 
-        <tr>
-            <th>Friday</th>
-            <td>DBMS</td>
-            <td>OS</td>
-            <td>CN</td>
-            <td>SE</td>
-            <td>Math</td>
-        </tr>
-    </table>
+<!-- FRIDAY -->
+<tr>
+    <th rowspan="2">Friday</th>
+    <td>DBMS</td>
+    <td>OS</td>
+    <td>CN</td>
+    <td>SE</td>
+    <td>Math</td>
+</tr>
+<tr class="teacher">
+    <td>Patil</td>
+    <td>Kulkarni</td>
+    <td>Joshi</td>
+    <td>Mehta</td>
+    <td>Sharma</td>
+</tr>
+
+</table>
 
 </body>
 </html>
